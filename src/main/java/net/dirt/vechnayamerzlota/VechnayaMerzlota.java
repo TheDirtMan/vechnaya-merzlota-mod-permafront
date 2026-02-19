@@ -1,6 +1,10 @@
 package net.dirt.vechnayamerzlota;
 
 import com.mojang.logging.LogUtils;
+import net.dirt.vechnayamerzlota.block.ModBlocks;
+import net.dirt.vechnayamerzlota.item.ModCreativeModTabs;
+import net.dirt.vechnayamerzlota.item.ModItems;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -13,7 +17,6 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
-// The value here should match an entry in the META-INF/mods.toml file
 @Mod(VechnayaMerzlota.MOD_ID)
 public class VechnayaMerzlota
 {
@@ -22,6 +25,11 @@ public class VechnayaMerzlota
 
     public VechnayaMerzlota(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
+
+        ModCreativeModTabs.register(modEventBus);
+
+        ModItems.register(modEventBus);
+        ModBlocks.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
 
